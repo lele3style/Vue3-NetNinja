@@ -11,8 +11,9 @@
         <h1>{{title}}</h1>
         <p>{{author}} - {{age}}</p>
 
-        <button v-on:click="age++">Aumento AGE</button>
-        <button v-on:click="age--">DIminuisci AGE</button>
+        <button @click="age++">Aumento AGE</button> 
+        <button @click="age--">DIminuisci AGE</button>
+        <button @click="title = 'Nuovo titolo'">Cambia titolo</button>
     </div>
     <script src="app.js"></script>
 </body>
