@@ -8,8 +8,8 @@ const app = Vue.createApp({
         }
     },
     methods: {
-        changeTitle(){
-            this.title = 'Nuovo Titolo!'
+        changeTitle(title){
+            this.title = title
         }
     }
     
