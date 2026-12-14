@@ -2,14 +2,16 @@ const app = Vue.createApp({
 
     data(){
         return {
+            showBooks: true,
+
             title: 'valore del titolo',
             author: 'Brandon',
             age: 45
         }
     },
     methods: {
-        changeTitle(title){
-            this.title = title
+        toggleShowBooks(){
+            this.showBooks = !this.showBooks
         }
     }
     

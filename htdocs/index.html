@@ -8,12 +8,14 @@
 </head>
 <body>
     <div id="app">
-        <h1>{{title}}</h1>
-        <p>{{author}} - {{age}}</p>
-
-        <button @click="age++">Aumento AGE</button> 
-        <button @click="age--">DIminuisci AGE</button>
-        <button @click="changeTitle('Nuovo Titolo!!')">Cambia titolo</button>
+        <div v-if="showBooks">
+            <h1>{{title}}</h1>
+            <p>{{author}} - {{age}}</p>
+        </div>
+        <button @click="toggleShowBooks">
+            <span v-if="showBooks">Nascondi</span>
+            <span v-else>Mostra</span>
+        </button>
     </div>
     <script src="app.js"></script>
 </body>
