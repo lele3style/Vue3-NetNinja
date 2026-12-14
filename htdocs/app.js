@@ -6,9 +6,9 @@ const app = Vue.createApp({
             showBooks: true,
 
             books: [
-                {title: 'titolo 1', author: 'autore 1'},
-                {title: 'titolo 2', author: 'autore 2'},
-                {title: 'titolo 3', author: 'autore 3'},
+                {title: 'titolo 1', author: 'autore 1', img: '1.jpg', isFav: false},
+                {title: 'titolo 2', author: 'autore 2', img: '2.jpg', isFav: false},
+                {title: 'titolo 3', author: 'autore 3', img: '3.jpg', isFav: true},
             ],
 
             x: 0,

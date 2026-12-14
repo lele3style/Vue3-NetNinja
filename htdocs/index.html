@@ -6,23 +6,25 @@
     <title>test da CDN</title>
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
     <style>
-        .box{
-            padding: 100px 0;
-            width: 300px;
-            text-align: center;
+        li{
+            border-radius: 10px;
             background-color: #ddd;
-            margin:10px;
-            display: inline-block;
+            list-style-type: none;
+            margin: 10px 0;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
         }
+        li.favorite{background-color: #fc0;}
     </style>
 </head>
 <body>
     <div id="app">
-        <p><a v-bind:href="url">NetNinja Website con v-bind</a></p> 
-        <p><a :href="url">NetNinja Website formula accorciata</a></p>
         <div v-if="showBooks">
             <ul>
-                <li v-for="(book, index) in books" :key="index">
+                <li v-for="(book, index) in books" :key="index" :class="{favorite: book.isFav}">
+                    <img :src="`assets/${book.img}`" :alt="book.title" width="100" />
                     <strong>{{book.title}}</strong> - {{book.author}}
                 </li>
             </ul>
@@ -32,12 +34,6 @@
             <span v-else>Mostra</span>
         </button>
         
-        <br>
-        <!-- mouse events -->
-        <div class="box" @mouseover="handleEvent">mouseover (enter)</div>
-        <div class="box" @mouseleave="handleEvent">mouseleave (exit)</div>
-        <div class="box" @dblclick="handleEvent($event, 5)">double click</div>
-        <div class="box" @mousemove="handleEventMove($event)">{{x}} - {{y}}</div>
     </div>
     <script src="app.js"></script>
 </body>
