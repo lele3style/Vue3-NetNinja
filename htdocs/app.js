@@ -19,15 +19,8 @@ const app = Vue.createApp({
         toggleShowBooks(){
             this.showBooks = !this.showBooks
         },
-        handleEvent(e, data){
-            console.log('event', e) //event è sempre il primo argomento, se non c'è nulla è sottointeso
-            if(data){
-                console.log('Visualizzo il parametro specifico passato: ' + data)
-            }
-        },
-        handleEventMove(e){
-            this.x = e.offsetX
-            this.y = e.offsetY
+        handleToggleFav(idx){
+            this.books[idx].isFav = !this.books[idx].isFav
         }
     }
     
