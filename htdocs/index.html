@@ -19,8 +19,11 @@
 <body>
     <div id="app">
         <div v-if="showBooks">
-            <h1>{{title}}</h1>
-            <p>{{author}} - {{age}}</p>
+            <ul>
+                <li v-for="(book, index) in books" :key="index">
+                    <strong>{{book.title}}</strong> - {{book.author}}
+                </li>
+            </ul>
         </div>
         <button @click="toggleShowBooks">
             <span v-if="showBooks">Nascondi</span>
