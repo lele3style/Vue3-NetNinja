@@ -6,6 +6,11 @@ const app = Vue.createApp({
             author: 'Brandon',
             age: 45
         }
+    },
+    methods: {
+        changeTitle(){
+            this.title = 'Nuovo Titolo!'
+        }
     }
     
 })
