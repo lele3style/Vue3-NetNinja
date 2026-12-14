@@ -32,7 +32,7 @@
         <div class="box" @mouseover="handleEvent">mouseover (enter)</div>
         <div class="box" @mouseleave="handleEvent">mouseleave (exit)</div>
         <div class="box" @dblclick="handleEvent($event, 5)">double click</div>
-        <div class="box"></div>
+        <div class="box" @mousemove="handleEventMove($event)">{{x}} - {{y}}</div>
     </div>
     <script src="app.js"></script>
 </body>
