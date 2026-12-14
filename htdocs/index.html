@@ -23,7 +23,7 @@
     <div id="app">
         <div v-if="showBooks">
             <ul>
-                <li v-for="(book, index) in books" :key="index" :class="{favorite: book.isFav}" @click="handleToggleFav(index)">
+                <li v-for="(book, index) in filteredBooks" :key="index" :class="{favorite: book.isFav}" @click="handleToggleFav(book)">
                     <img :src="`assets/${book.img}`" :alt="book.title" width="100" />
                     <strong>{{book.title}}</strong> - {{book.author}}
                 </li>
