@@ -2,6 +2,7 @@ const app = Vue.createApp({
 
     data(){
         return {
+            url: 'https://www.thenetninja.co.uk',
             showBooks: true,
 
             books: [

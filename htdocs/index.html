@@ -18,6 +18,8 @@
 </head>
 <body>
     <div id="app">
+        <p><a v-bind:href="url">NetNinja Website con v-bind</a></p> 
+        <p><a :href="url">NetNinja Website formula accorciata</a></p>
         <div v-if="showBooks">
             <ul>
                 <li v-for="(book, index) in books" :key="index">
