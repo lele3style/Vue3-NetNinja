@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>test da CDN</title>
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        .box{
+            padding: 100px 0;
+            width: 300px;
+            text-align: center;
+            background-color: #ddd;
+            margin:10px;
+            display: inline-block;
+        }
+    </style>
 </head>
 <body>
     <div id="app">
@@ -16,7 +26,13 @@
             <span v-if="showBooks">Nascondi</span>
             <span v-else>Mostra</span>
         </button>
-        <p v-show="showBooks">i libri sono mostrati (messaggio rimane in html ma più veloce)</p>
+        
+        <br>
+        <!-- mouse events -->
+        <div class="box" @mouseover="handleEvent">mouseover (enter)</div>
+        <div class="box" @mouseleave="handleEvent">mouseleave (exit)</div>
+        <div class="box" @dbclick="handleEvent">double click</div>
+        <div class="box"></div>
     </div>
     <script src="app.js"></script>
 </body>
