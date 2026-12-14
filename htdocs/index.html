@@ -7,24 +7,7 @@
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 </head>
 <body>
-    <div id="app">
-        <span>{{ icon }}</span>
-        <h1>{{title}}</h1>
-        <p>{{text}}</p>
-        <a href="index.html">{{link}}</a>
-    </div>
-    <script>
-        const {createApp, ref} = Vue;
-        createApp({
-            setup() {
-                const icon = ref("icona")
-                const title = ref("titolo di prova")
-                const text = ref("testo descrizione")
-                const link = ref("testo descrizione")
-
-                return {icon, title, text, link}
-            }
-        }).mount("#app")
-    </script>
+    <div id="app"></div>
+    <script src="app.js"></script>
 </body>
 </html>
