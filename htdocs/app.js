@@ -13,8 +13,11 @@ const app = Vue.createApp({
         toggleShowBooks(){
             this.showBooks = !this.showBooks
         },
-        handleEvent(){
-            console.log('event')
+        handleEvent(e, data){
+            console.log('event', e) //event è sempre il primo argomento, se non c'è nulla è sottointeso
+            if(data){
+                console.log('Visualizzo il parametro specifico passato: '+data)
+            }
         }
     }
     
