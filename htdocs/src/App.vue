@@ -3,7 +3,7 @@
 
   <input type="text" ref="name_of_the_field"/>
   <button @click="handleClick">click me</button>
-  <Modal header="intestazione della prop header"/>
+  <Modal header="intestazione della prop header" text="contenuto modale"/>
 </template>
 
 <script>
