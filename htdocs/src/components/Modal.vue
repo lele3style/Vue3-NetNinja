@@ -1,6 +1,6 @@
 <template>
     <div class="backdrop">
-        <div class="modal">
+        <div class="modal" :class="{ sale: theme === 'sale'}">
             <h1>{{ header }}</h1>
             <p>{{text}}</p>
         </div>
@@ -11,7 +11,8 @@
 export default{
     props: [
         'header',
-        'text'
+        'text',
+        'theme'
     ]
 }
 </script>
@@ -23,6 +24,10 @@ export default{
     margin:100px auto;
     border-radius: 10px;
     background-color: #fff;
+}
+.modal.sale{
+    background-color: red;
+    color: white !important;
 }
 .backdrop{
     position: fixed;
