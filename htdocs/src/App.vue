@@ -2,7 +2,7 @@
   <h1>{{ title }}</h1>
 
   <p>Halo!</p>
-  <div v-if="showModal[0]">
+  <Teleport to="#modals" v-if="showModal[0]">
     <Modal theme="sale" @close="toggleModal(0)">
       <h1>Modale 1</h1>
       <p>testo 1</p>
@@ -10,9 +10,9 @@
         <a href="#">link 1</a> <a href="#">link 2</a> 
       </template>
     </Modal>
-  </div>
+  </Teleport>
 
-  <div v-if="showModal[1]">
+  <Teleport to="body" v-if="showModal[1]">
     <Modal theme="sale" @close="toggleModal(1)">
       <h1>Modale 2</h1>
       <p>testo 2</p>
@@ -20,7 +20,7 @@
         <a href="#">link 1</a> <a href="#">link 2</a> 
       </template>
     </Modal>
-  </div>
+  </Teleport>
   <button @click="toggleModal(0)">open modal 1</button><br> 
   <button @click="toggleModal(1)">open modal 2</button><br> 
   
