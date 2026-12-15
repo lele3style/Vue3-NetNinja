@@ -3,15 +3,20 @@
 
   <input type="text" ref="name_of_the_field"/>
   <button @click="handleClick">click me</button>
+  <Modal />
 </template>
 
 <script>
+import Modal from './components/Modal.vue';
+
 
 export default {
   name: 'App',
+  components: {Modal},
   data(){
     return {
-      title: 'Titolo welcome!'
+      title: 'Titolo welcome!',
+
     }
   },
   methods: {
