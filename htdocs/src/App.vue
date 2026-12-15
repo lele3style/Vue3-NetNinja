@@ -3,7 +3,10 @@
 
   <p>Halo!</p>
   <div v-if="showModal">
-    <Modal :header="header" :text="text" theme="sale" @close="toggleModal"/>
+    <Modal theme="sale" @close="toggleModal">
+      <h1>{{ header }}</h1>
+      <p>{{text}}</p>
+    </Modal>
   </div>
   <button @click="toggleModal">open modal</button><br> 
   <button @click.right="toggleModal">open modal by right mouse click</button><br>
