@@ -16,7 +16,15 @@ export default {
   },
   methods: {
     handleClick(){
-      console.log(this.$refs.name_of_the_field)
+      const field = this.$refs.name_of_the_field
+      console.log(field)
+
+      field.classList.toggle('active');
+      if (field.classList.contains('active')) {
+          field.focus();
+      } else {
+          field.blur();
+      }
     }
   }
   // components: {
