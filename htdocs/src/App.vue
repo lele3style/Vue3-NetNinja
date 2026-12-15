@@ -1,19 +1,23 @@
 <template>
-  <img alt="Vue logo" src="./assets/logo.png">
-  <HelloWorld msg="Welcome to Your Vue.js App"/>
+  <h1>{{ title }}</h1>
 </template>
 
 <script>
-import HelloWorld from './components/HelloWorld.vue'
 
 export default {
   name: 'App',
-  components: {
-    HelloWorld
+  data(){
+    return {
+      title: 'Titolo welcome!'
+    }
   }
+  // components: {
+  //   HelloWorld
+  // }
 }
 </script>
 
+<!-- stile globale anche se #app è esterno -->
 <style>
 #app {
   font-family: Avenir, Helvetica, Arial, sans-serif;
