@@ -1,12 +1,13 @@
 <template>
     <div class="backdrop">
         <div class="modal">
+            <h1>Modal title</h1>
             <p>contenuto della modale</p>
         </div>
     </div>
 </template>
 
-<style>
+<style scoped>
 .modal{
     width: 400px;
     padding: 20px;
@@ -22,4 +23,5 @@
     height: 100vh;
     background-color: rgba(0,0,0,.5);
 }
+h1{color: aqua;}
 </style>
