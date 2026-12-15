@@ -2,19 +2,27 @@
   <h1>{{ title }}</h1>
 
   <p>Halo!</p>
-  <div v-if="showModal">
-    <Modal theme="sale" @close="toggleModal">
-      <h1>{{ header }}</h1>
-      <p>{{text}}</p>
+  <div v-if="showModal[0]">
+    <Modal theme="sale" @close="toggleModal(0)">
+      <h1>Modale 1</h1>
+      <p>testo 1</p>
       <template v-slot:links> <!-- indico quale slot specifico popolare, non quello default -->
         <a href="#">link 1</a> <a href="#">link 2</a> 
       </template>
     </Modal>
   </div>
-  <button @click="toggleModal">open modal</button><br> 
-  <button @click.right="toggleModal">open modal by right mouse click</button><br>
-  <button @click.shift="toggleModal">open modal with shift pressed</button><br>
-  <button @click.alt="toggleModal">open modal with alt pressed</button><br>
+
+  <div v-if="showModal[1]">
+    <Modal theme="sale" @close="toggleModal(1)">
+      <h1>Modale 2</h1>
+      <p>testo 2</p>
+      <template v-slot:links> <!-- indico quale slot specifico popolare, non quello default -->
+        <a href="#">link 1</a> <a href="#">link 2</a> 
+      </template>
+    </Modal>
+  </div>
+  <button @click="toggleModal(0)">open modal 1</button><br> 
+  <button @click="toggleModal(1)">open modal 2</button><br> 
   
 </template>
 
@@ -28,9 +36,7 @@ export default {
   data(){
     return {
       title: 'Titolo welcome!',
-      header: 'intestazione della prop header',
-      text: 'contenuto modale',
-      showModal: false,
+      showModal: [false,false]
     }
   },
   methods: {
@@ -45,8 +51,8 @@ export default {
           field.blur();
       }
     },
-    toggleModal(){
-      this.showModal = !this.showModal
+    toggleModal(idx){
+      this.showModal[idx] = !this.showModal[idx]
     }
   }
   // components: {
