@@ -24,4 +24,5 @@
     background-color: rgba(0,0,0,.5);
 }
 h1{color: aqua;}
+p{font-style: normal;}
 </style>
