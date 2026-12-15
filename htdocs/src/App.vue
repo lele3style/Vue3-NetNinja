@@ -1,5 +1,8 @@
 <template>
   <h1>{{ title }}</h1>
+
+  <input type="text" ref="name_of_the_field"/>
+  <button @click="handleClick">click me</button>
 </template>
 
 <script>
@@ -9,6 +12,11 @@ export default {
   data(){
     return {
       title: 'Titolo welcome!'
+    }
+  },
+  methods: {
+    handleClick(){
+      console.log(this.$refs.name_of_the_field)
     }
   }
   // components: {
