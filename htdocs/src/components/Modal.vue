@@ -1,11 +1,19 @@
 <template>
     <div class="backdrop">
         <div class="modal">
-            <h1>Modal title</h1>
+            <h1>{{ header }}</h1>
             <p>contenuto della modale</p>
         </div>
     </div>
 </template>
+
+<script>
+export default{
+    props: [
+        'header'
+    ]
+}
+</script>
 
 <style scoped>
 .modal{
