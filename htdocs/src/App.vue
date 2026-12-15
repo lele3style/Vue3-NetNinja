@@ -1,9 +1,12 @@
 <template>
   <h1>{{ title }}</h1>
 
-  <input type="text" ref="name_of_the_field"/>
-  <button @click="handleClick">click me</button>
-  <Modal :header="header" :text="text" theme="sale"/>
+  <p>Halo!</p>
+  <div v-if="showModal">
+    <Modal :header="header" :text="text" theme="sale"/>
+  </div>
+  <button @click="toggleModal">open modal</button>
+  
 </template>
 
 <script>
@@ -18,6 +21,7 @@ export default {
       title: 'Titolo welcome!',
       header: 'intestazione della prop header',
       text: 'contenuto modale',
+      showModal: false,
     }
   },
   methods: {
@@ -31,6 +35,9 @@ export default {
       } else {
           field.blur();
       }
+    },
+    toggleModal(){
+      this.showModal = !this.showModal
     }
   }
   // components: {
