@@ -2,6 +2,9 @@
     <div class="backdrop" @click.self="closeModal">
         <div class="modal" :class="{ sale: theme === 'sale'}">
             <slot></slot>
+            <div class="actions">
+                <slot name="links"/> <!-- assegno un name specifico a uno slot -->
+            </div>
         </div>
     </div>
 </template>

@@ -6,6 +6,9 @@
     <Modal theme="sale" @close="toggleModal">
       <h1>{{ header }}</h1>
       <p>{{text}}</p>
+      <template v-slot:links> <!-- indico quale slot specifico popolare, non quello default -->
+        <a href="#">link 1</a> <a href="#">link 2</a> 
+      </template>
     </Modal>
   </div>
   <button @click="toggleModal">open modal</button><br> 
