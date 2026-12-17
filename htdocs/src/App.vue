@@ -1,7 +1,7 @@
 <template>
     <h1>{{ gameTitle }}</h1>
     <button :disabled="isPlaying" @click="startPlay()">Inizia</button>
-    <p>Tempo reazione: {{ score }}</p>
+    <p v-if="showResult">Tempo reazione: {{ score }}</p>
     <Block :delay="delay" v-if="isPlaying" @end="endGame">Click me</Block>
 </template>
 
@@ -17,18 +17,21 @@ export default{
       isPlaying: false,
       delay: null,
 
-      score: '-'
+      score: null,
+      showResult: false
     }
   },
   methods:{
     startPlay(){
       this.isPlaying = !this.isPlaying,
       this.delay = 2000 + Math.random() * 5  //numero casuale tra 2-7 secondi
+      this.showResult = false
     },
     endGame(time){
       console.log('Punteggio nell\'evento padre ricevuto: '+time)
       this.isPlaying = false
       this.score = time+'ms'
+      this.showResult = true
     }
   }
 }
