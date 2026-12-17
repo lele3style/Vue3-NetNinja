@@ -23,6 +23,7 @@ export default{
         },
         stopTimer(){
             console.log(this.reactionTime)
+            this.$emit('end', this.reactionTime)   //dichiaro il nome dell'evento che genero e, come 2° argomento, i dati che voglio passare
             clearInterval(this.timer)
             this.showBlock = false
         }
