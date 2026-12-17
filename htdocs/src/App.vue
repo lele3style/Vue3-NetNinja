@@ -1,7 +1,7 @@
 <template>
     <h1>{{ gameTitle }}</h1>
     <button :disabled="isPlaying" @click="startPlay()">Inizia</button>
-    <!-- <Block :delay="delay" v-if="isPlaying">Click me</Block> -->
+    <Block :delay="delay" v-if="isPlaying">Click me</Block>
 </template>
 
 <script>

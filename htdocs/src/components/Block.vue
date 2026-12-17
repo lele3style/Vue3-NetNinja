@@ -1,31 +1,38 @@
 <template>
-    <div class="block" @click="handleClick()" v-if="showBlock">
+    <div class="block" @click="stopTimer()" v-if="showBlock">
         <slot></slot>
     </div>
 </template>
 
 <script>
 export default{
-    props: ['delay', 'showBlock'],
+    props: ['delay'],
     data(){
         return{
-            showBlock: false
+            showBlock: false,
+            timer: null,
+            reactionTime: 0
         }
     },
     methods:{
-        handleClick(){
+        startTimer(){
+            console.log('timer avviato')
+            this.timer = setInterval( () =>{
+                this.reactionTime += 10
+            }, 10)
+        },
+        stopTimer(){
+            console.log(this.reactionTime)
+            clearInterval(this.timer)
             this.showBlock = false
         }
     },
     mounted(){
         console.log('Block viene montato nel dom, timeout azione tra '+this.delay+'ms')
-        setTimeout(() => {this.showBlock=true}, this.delay)
-    },
-    updated(){
-        console.log('Block aggiornato dopo evento')
-    },
-    unmounted(){
-        console.log('Block unmounted: quando esco dalla pagina (oppure rimuovo commentando il componente)')
+        setTimeout(() => {
+            this.showBlock=true
+            this.startTimer()
+        }, this.delay)
     }
 }
 </script>
