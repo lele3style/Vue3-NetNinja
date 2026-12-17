@@ -1,6 +1,7 @@
 <template>
     <h1>{{ gameTitle }}</h1>
     <button :disabled="isPlaying" @click="startPlay()">Inizia</button>
+    <p>Tempo reazione: {{ score }}</p>
     <Block :delay="delay" v-if="isPlaying" @end="endGame">Click me</Block>
 </template>
 
@@ -14,7 +15,9 @@ export default{
     return{
       gameTitle: 'Ninja Reaction Timer',
       isPlaying: false,
-      delay: null
+      delay: null,
+
+      score: '-'
     }
   },
   methods:{
@@ -24,6 +27,8 @@ export default{
     },
     endGame(time){
       console.log('Punteggio nell\'evento padre ricevuto: '+time)
+      this.isPlaying = false
+      this.score = time+'ms'
     }
   }
 }
