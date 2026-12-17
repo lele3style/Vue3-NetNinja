@@ -20,7 +20,7 @@ export default{
   methods:{
     startPlay(){
       this.isPlaying = !this.isPlaying,
-      this.delay = 100 + Math.random() * 5  //numero casuale tra 100 millesimi + 0-5 secondi
+      this.delay = 2000 + Math.random() * 5  //numero casuale tra 2-7 secondi
     }
   }
 }

@@ -9,7 +9,7 @@ export default{
     props: ['delay', 'showBlock'],
     data(){
         return{
-            showBlock: true
+            showBlock: false
         }
     },
     methods:{
@@ -18,10 +18,11 @@ export default{
         }
     },
     mounted(){
-        console.log('Block viene montato nel dom, al momento del caricamento da App')
+        console.log('Block viene montato nel dom, timeout azione tra '+this.delay+'ms')
+        setTimeout(() => {this.showBlock=true}, this.delay)
     },
     updated(){
-        console.log('Block aggiornato dopo click')
+        console.log('Block aggiornato dopo evento')
     }
 }
 </script>
