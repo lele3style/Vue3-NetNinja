@@ -23,6 +23,9 @@ export default{
     },
     updated(){
         console.log('Block aggiornato dopo evento')
+    },
+    unmounted(){
+        console.log('Block unmounted: quando esco dalla pagina (oppure rimuovo commentando il componente)')
     }
 }
 </script>
