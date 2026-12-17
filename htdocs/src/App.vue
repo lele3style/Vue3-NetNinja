@@ -1,16 +1,17 @@
 <template>
     <h1>{{ gameTitle }}</h1>
     <button :disabled="isPlaying" @click="startPlay()">Inizia</button>
-    <p v-if="showResult">Tempo reazione: {{ score }}</p>
+    <Result v-if="showResult" :score="score"></Result>
     <Block :delay="delay" v-if="isPlaying" @end="endGame">Click me</Block>
 </template>
 
 <script>
 import Block from './components/Block.vue';
+import Result from './components/Result.vue';
 
 
 export default{
-  components: { Block },
+  components: { Block, Result },
   data(){
     return{
       gameTitle: 'Ninja Reaction Timer',
