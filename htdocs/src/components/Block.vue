@@ -6,7 +6,10 @@
 
 <script>
 export default{
-    props: ['delay']
+    props: ['delay'],
+    mounted(){
+        console.log('Block viene montato nel dom, al momento del caricamento da App')
+    }
 }
 </script>
 
