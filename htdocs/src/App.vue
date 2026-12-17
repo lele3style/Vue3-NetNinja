@@ -31,7 +31,7 @@ export default{
     endGame(time){
       console.log('Punteggio nell\'evento padre ricevuto: '+time)
       this.isPlaying = false
-      this.score = time+'ms'
+      this.score = time
       this.showResult = true
     }
   }

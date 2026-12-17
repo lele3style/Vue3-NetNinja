@@ -1,12 +1,30 @@
 <template>
     <div class="blockResult">
-        Tempo di reazione: {{ score }}
+        Tempo di reazione: {{ score }}ms
+        <p><em>{{ message }}</em></p>
     </div>
 </template>
 
 <script>
 export default{
-    props: ['score']
+    data(){
+        return {
+            message: ''
+        }
+    },
+    props: ['score'],
+    mounted(){
+        switch(true){
+            case this.score < 250:
+                this.message = 'wooow!'
+                break
+            case this.score < 500:
+                this.message = 'Good'
+                break
+            default:
+                this.message = 'Snail pace'
+        }
+    }
 }
 </script>
 
