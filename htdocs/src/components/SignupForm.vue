@@ -1,12 +1,21 @@
 <template>
     <form>
         <label for="email">Email</label>
-        <input type="email" :placeholder="`Indirizzo email`"/>
+        <input type="email" :placeholder="`Indirizzo email`" v-model="email"/>
     </form>
 </template>
 
-<script setup>
-
+<script>
+export default{
+    data(){
+        return{
+            email: ''
+        }
+    },
+    updated(){
+        console.log(this.email);
+    }
+}
 </script>
 
 <style scoped>
