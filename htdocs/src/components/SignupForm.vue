@@ -25,7 +25,7 @@
         <input type="text" name="skills" id="skills" @keyup="addSkill" v-model="tempSkill">
         <div>
             <ul>
-                <li v-for="skill in skills" :key="skill">{{ skill }}</li>
+                <li v-for="skill in skills" :key="skill" class="pill" @click="removeSkill(e,skill)">{{ skill }}</li>
             </ul>
         </div>
 
@@ -63,6 +63,9 @@ export default{
             }else if(e.key === ',' && this.skills.includes(cleaner)){
                 this.tempSkill = ''
             }
+        },
+        removeSkill(e,skill){
+            this.skills = this.skills.filter(s => s !== skill)
         }
     }
 }
@@ -79,4 +82,14 @@ form{
 }
 label, input, select{display: block; text-align: left; width: 100%;}
 input[type="checkbox"],input[type="submit"]{text-align: left;display: inline-block; width: auto;}
+.pill{
+    background-color: #eee; 
+    padding:4px 8px; 
+    border-radius: 10px; 
+    margin:2px; 
+    display: inline-block; 
+    width: auto; 
+    font-size: 11px;
+    cursor: pointer;
+}
 </style>
