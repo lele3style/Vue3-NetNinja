@@ -9,6 +9,7 @@ const routes = [
   { path: '/about', name: 'about', component: AboutView },
   { path: '/jobs', name: 'jobs', component: Jobs },
   { path: '/jobs/:id', name: 'jobdetail', component: JobsDetail, props: true },
+  { path: '/all-jobs', redirect: '/jobs'}
 ]
 
 export default createRouter({
