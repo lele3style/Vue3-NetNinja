@@ -1,8 +1,7 @@
 <template>
   <nav aria-label="Navigazione principale">
-    <router-link to="/">Home</router-link>
-    <router-link to="/about">About</router-link>
-    <a href="/about">About caricata completamente per intero</a>
+    <router-link :to="{name: 'home'}">Home</router-link>
+    <router-link :to="{name: 'about'}">About</router-link>
   </nav>
   <main>
     <router-view />
