@@ -1,27 +1,19 @@
 <template>
-    <h1>{{ gameTitle }}</h1>
-    <button v-if="!isPlaying" @click="startPlay()">Inizia</button>
-    <Block/>
+    <h1>Halo!</h1>
 </template>
 
 <script>
-import Block from './components/Block.vue';
 
 
 export default{
-  components: { Block },
+  components: {  },
   data(){
     return{
-      gameTitle: 'Ninja Reaction Timer',
-      isPlaying: false,
-      delay: null
+      
     }
   },
   methods:{
-    startPlay(){
-      this.isPlaying = !this.isPlaying,
-      this.delay = 100 + Math.random() * 5  //numero casuale tra 100 millesimi + 0-5 secondi
-    }
+    
   }
 }
 </script>
