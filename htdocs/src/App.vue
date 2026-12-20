@@ -5,10 +5,30 @@
     <router-link :to="{name: 'jobs'}">Jobs</router-link>
   </nav>
   <main>
+    <button @click="redirect">Redirect</button>
+    <button @click="back">Go back</button>
+    <button @click="forward">Go forward</button>
     <router-view />
   </main>
 </template>
 
+<script>
+import router from './router';
+
+export default{
+  methods:{
+    redirect(){
+      this.$router.push({ name: 'home'})
+    },
+    back(){
+      this.$router.go(-1)
+    },
+    forward(){
+      this.$router.go(1)
+    },
+  }
+}
+</script>
 <!-- stile globale anche se #app è esterno -->
 <style>
 #app {
