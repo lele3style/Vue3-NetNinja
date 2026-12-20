@@ -2,6 +2,7 @@
   <nav aria-label="Navigazione principale">
     <router-link :to="{name: 'home'}">Home</router-link>
     <router-link :to="{name: 'about'}">About</router-link>
+    <router-link :to="{name: 'jobs'}">Jobs</router-link>
   </nav>
   <main>
     <router-view />
