@@ -12,7 +12,9 @@
     "vue-router": "^4.6.5"
   },
   "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.2",
     "@vue/cli-plugin-babel": "~5.0.0",
-    "@vue/cli-service": "~5.0.0"
+    "@vue/cli-service": "~5.0.0",
+    "vite": "^8.4.4"
   }
 }
