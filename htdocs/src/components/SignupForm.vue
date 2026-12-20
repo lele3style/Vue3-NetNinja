@@ -21,6 +21,14 @@
             <input type="checkbox" name="items" v-model="items" value="items3">
         </div>
 
+        <label for="skills">Skills</label>
+        <input type="text" name="skills" id="skills" @keyup="addSkill" v-model="tempSkill">
+        <div>
+            <ul>
+                <li v-for="skill in skills" :key="skill">{{ skill }}</li>
+            </ul>
+        </div>
+
         <input type="submit" value="Invia" @click.prevent="" :disabled="!terms">
     </form>
 
@@ -40,6 +48,21 @@ export default{
             role: '',
             terms: false,
             items: [],
+
+            tempSkill: '',
+            skills: []
+        }
+    },
+    methods:{
+        addSkill(e){
+            let cleaner = this.tempSkill.replace(/,/g, '').trim()
+            //se digito "," e ho del testo specificato e che non è già stato precedentemente inserito lo aggiungo tra le skills
+            if(e.key === ',' && cleaner.length > 0 && !this.skills.includes(cleaner)){
+                this.skills.push(cleaner)
+                this.tempSkill = ''
+            }else if(e.key === ',' && this.skills.includes(cleaner)){
+                this.tempSkill = ''
+            }
         }
     }
 }
