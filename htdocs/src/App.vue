@@ -1,22 +1,12 @@
 <template>
-    <h1>Halo!</h1>
+  <nav aria-label="Navigazione principale">
+    <router-link to="/">Home</router-link>
+    <router-link to="/about">About</router-link>
+  </nav>
+  <main>
+    <router-view />
+  </main>
 </template>
-
-<script>
-
-
-export default{
-  components: {  },
-  data(){
-    return{
-      
-    }
-  },
-  methods:{
-    
-  }
-}
-</script>
 
 <!-- stile globale anche se #app è esterno -->
 <style>
@@ -27,5 +17,20 @@ export default{
   text-align: center;
   color: #444;
   margin-top: 60px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+nav a {
+  color: inherit;
+}
+
+nav a.router-link-exact-active {
+  color: #087354;
+  font-weight: bold;
 }
 </style>
