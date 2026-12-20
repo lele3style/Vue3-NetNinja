@@ -1,7 +1,9 @@
 <template>
   <h1>Jobs</h1>
   <ul>
-    <li v-for="job in jobs" :key="job.id">{{ job.id }} - {{ job.name }}</li>
+    <li v-for="job in jobs" :key="job.id">
+      <router-link :to="{ name:'jobdetail', params: {id: job.id} }">{{ job.id }} - {{ job.name }}</router-link>
+    </li>
   </ul>
 </template>
 
