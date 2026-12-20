@@ -1,9 +1,10 @@
 <template>
-    <form>
+    <form @submit.prevent="handleSubmit($event)">
         <label for="email">Email</label>
         <input type="email" :placeholder="`Indirizzo email`" v-model="email" name="email"/>
         <label for="psw">Password</label>
         <input type="password" required v-model="psw" name="psw"/>
+        <small v-if="pswError.length>0">{{ pswError }}</small>
         <label for="role">Ruolo</label>
         <select name="role" v-model="role">
             <option value="developer">Web Developer</option>
@@ -29,7 +30,7 @@
             </ul>
         </div>
 
-        <input type="submit" value="Invia" @click.prevent="" :disabled="!terms">
+        <input type="submit" value="Invia" :disabled="!terms">
     </form>
 
     <p>{{ email }}</p>
@@ -50,7 +51,9 @@ export default{
             items: [],
 
             tempSkill: '',
-            skills: []
+            skills: [],
+
+            pswError: ''
         }
     },
     methods:{
@@ -66,6 +69,17 @@ export default{
         },
         removeSkill(e,skill){
             this.skills = this.skills.filter(s => s !== skill)
+        },
+        handleSubmit(event){
+            if(this.psw.length < 5){
+                this.pswError = 'La password deve essere almeno di 5 caratteri'
+            }else if( !/[A-Z]/.test(this.psw) ){
+                this.pswError = 'La password deve contenere almeno una lettera maiuscola A-Z'
+            }else{
+                const formData = new FormData(event.target);
+                console.log(formData)
+            }
+
         }
     }
 }
@@ -92,4 +106,5 @@ input[type="checkbox"],input[type="submit"]{text-align: left;display: inline-blo
     font-size: 11px;
     cursor: pointer;
 }
+small{font-size: 11px; color: red;}
 </style>
