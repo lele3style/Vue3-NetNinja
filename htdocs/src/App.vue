@@ -3,6 +3,7 @@
     <router-link :to="{name: 'home'}">Home</router-link>
     <router-link :to="{name: 'about'}">About</router-link>
     <router-link :to="{name: 'jobs'}">Jobs</router-link>
+    <router-link :to="{name: 'products'}">Products</router-link>
   </nav>
   <main>
     <button @click="redirect">Redirect</button>
