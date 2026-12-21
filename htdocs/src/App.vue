@@ -11,6 +11,8 @@
     <button @click="forward">Go forward</button> -->
     <p ref="p">Sono {{ name }} e ho {{ age }} anni</p>  <!--associo elemento a ref -->
     <button @click="handleClick">click me</button>
+    <button @click="age++">Aumenta età</button>
+    <input type="text" v-model="name">
     <router-view />
   </main>
 </template>
