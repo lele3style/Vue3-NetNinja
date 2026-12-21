@@ -21,19 +21,19 @@ import {ref} from 'vue'   //importo libreria reference
 
   console.log('setup')
 
-  //variabili non reattive
-  let name = 'Mario'    
-  let age = 30
+  //variabili reattive
+  let name = ref('Mario')    
+  let age = ref(30)
   const p = ref(null)     //creo un reference
 
   const handleClick = () => {
     console.log('clicked', p.value) //accedo all'oggetto reference con .value
     p.value.classList.add('highlight')
-    p.value.textContent = 'ciao '+name
+    p.value.contentText = 'Io invece sono '+ name.value + ' e ho ' + age.value + ' anni'
 
-    //non viene aggiornato NAME xkè non è una proprietà reactive, 
-    //al secondo click vedo il nome modificato perchè ho cambiato nel DOM
-    name = 'luigi'
+    //vengono aggiornate direttamente le refs perchè reattive (anche se prima di modificarle ho cambiato il valore di p)
+    name.value = 'luigi'
+    age.value += 3
   }
 </script>
 
