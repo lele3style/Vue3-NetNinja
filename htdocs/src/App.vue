@@ -15,6 +15,7 @@
       <li v-for="name in matchingResult" :key="name">{{ name }}</li>
     </ul>
     <button @click="handleNewName">Aggiungi nome</button>
+    <button @click="handleClick">stop watching</button>
     <router-view />
   </main>
 </template>
@@ -42,16 +43,20 @@ const handleNewName = () => {
 }
 
 //watch, esegue un'azione QUANDO CAMBIA di una proprietà reattiva
-watch(search, (newVal, oldVal) => {
+const stopWatch = watch(search, (newVal, oldVal) => {
   console.log('nuovo valore: '+newVal, oldVal)
 })
 
 //non specifico una proprietà, agisce su tutti i componenti reattivi all'INIZIO, posso non specificare il nome
-watchEffect( () => { 
+const stopEffect = watchEffect( () => { 
   console.log('watchEffect search: ', search.value) 
   console.log('watchEffect newName: ', newName.value) 
 })
 
+const handleClick = () => {
+  stopWatch()
+  stopEffect()
+}
 </script>
 
 <!-- stile globale anche se #app è esterno -->
