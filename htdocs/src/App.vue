@@ -11,7 +11,7 @@
     <button @click="forward">Go forward</button> -->
     <p>{{ tipoRef.name }} - {{ tipoRef.age }} anni</p>
     <button @click="handleClickRef">aggiorna Ref</button>
-    
+
     <p>{{ tipoReactive.name }} - {{ tipoReactive.age }} anni</p>
     <button @click="handleClickReactive">aggiorna Reactive</button>
     <router-view />
@@ -25,8 +25,8 @@ import {reactive, ref} from 'vue'   //importo libreria reference
   console.log('setup')
 
   //variabili reattive
-  let tipoRef = ref({name: 'Mario', age: 30})
-  let tipoReactive = reactive({name: 'Mario', age: 30})
+  let tipoRef = ref({name: 'Mario', age: 30})             //si può usare per ogni valore
+  let tipoReactive = reactive({name: 'Mario', age: 30})   //usare solo x array o object!
 
   //accedo ai valori tramite .value
   const handleClickRef = () => {
