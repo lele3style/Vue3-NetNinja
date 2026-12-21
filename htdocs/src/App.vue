@@ -10,7 +10,10 @@
     <button @click="back">Go back</button>
     <button @click="forward">Go forward</button> -->
     <p>{{ welcome }}</p>
-    
+    <input type="text" v-model="search">
+    <ul>
+      <li v-for="name in matchingResult" :key="name">{{ name }}</li>
+    </ul>
     <router-view />
   </main>
 </template>
@@ -26,6 +29,12 @@ const name = 'pippo'
 const welcome = computed(()=>{
   return 'Welcome '+name
 })
+const search = ref('')
+const names = ref(['pippo', 'pluto', 'paperino', 'topolino', 'mario', 'luigi'])
+const matchingResult = computed(() => {
+  return names.value.filter( (name)=> name.includes(search.value) )
+})
+
 </script>
 
 <!-- stile globale anche se #app è esterno -->
