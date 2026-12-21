@@ -7,6 +7,7 @@ import NotFound from '../views/NotFound.vue'
 import Products from '../views/Jobs/Products.vue'
 import ProductsDetail from '../views/Jobs/ProductsDetail.vue'
 import Users from '../views/Users/Users.vue'
+import Cart from '../views/Cart/Cart.vue'
 
 const routes = [
   { path: '/', name: 'home', component: HomeView },
@@ -16,6 +17,7 @@ const routes = [
   { path: '/products', name: 'products', component: Products },
   { path: '/products/:id', name:'productsdetail', component: ProductsDetail, props: true},
   { path: '/users', name: 'users', component: Users},
+  { path: '/cart', name: 'cart', component: Cart},
 
   { path: '/all-jobs', redirect: '/jobs'},
   { path: '/:catchAll(.*)', name: 'notfound', component: NotFound }
