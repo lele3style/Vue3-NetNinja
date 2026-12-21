@@ -1,10 +1,11 @@
 <template>
   <h1>Prodotti</h1>
-  <ul>
+  <ul v-if="products.length">
     <li v-for="p in products" :key="p.id">
       <router-link :to="{ name:'productsdetail', params: {id: p.id} }">{{ p.id }} - {{ p.title }}</router-link>
     </li>
   </ul>
+  <p v-else>Caricamento prodotti...</p>
 </template>
 
 <script>
