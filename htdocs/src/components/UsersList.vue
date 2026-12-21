@@ -2,7 +2,7 @@
     <div>
         <ul>
             <li v-for="u in users" :key="u.id">
-                {{ u.id }} - {{ u.username }}
+                <UserSingle :user="u"/>
             </li>
         </ul>
     </div>
@@ -10,6 +10,7 @@
 
 <script setup>
     import { onMounted, watch } from 'vue';
+    import UserSingle from './UserSingle.vue';
 
     const props = defineProps(['users'])
 
