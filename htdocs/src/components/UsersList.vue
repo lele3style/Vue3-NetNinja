@@ -9,24 +9,23 @@
 </template>
 
 <script setup>
-    import { onMounted, watch } from 'vue';
+    import { onMounted, onUnmounted, onUpdated } from 'vue';
     import UserSingle from './UserSingle.vue';
 
     const props = defineProps(['users'])
 
-    console.log(props.users, 'setup')           //array è vuoto
-
-    onMounted(()=>{
-        console.log(props.users, 'onMounted')   //array vuoto
-    })
-
-    watch(
-        () => props.users,
-        (newUsers) => { console.log(newUsers, 'watch') },    //array popolato
-        { immediate: true, deep: true }                      //facoltativi: controllo subito e anche in valori annidati (deep)
-    )
+    onMounted(()=>{ console.log('componente onMounted') })
+    onUpdated(() => {console.log('componente onUpdated')})
+    onUnmounted(() => {console.log('componente onUnmounted')})  //smontato = eliminato dal dom
 </script>
 
 <style scoped>
-
+li{
+    border:1px solid #ddd;
+    background-color: #f4f4f4;
+    border-radius:10px;
+    margin:5px;
+    padding:10px;
+    display: inline-block;
+}
 </style>
