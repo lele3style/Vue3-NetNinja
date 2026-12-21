@@ -21,7 +21,7 @@
 
 <script setup>
 import { computed } from '@vue/reactivity';
-import {reactive, ref} from 'vue'
+import {reactive, ref, watch} from 'vue'
 
 const name = 'pippo'
 
@@ -33,6 +33,11 @@ const search = ref('')
 const names = ref(['pippo', 'pluto', 'paperino', 'topolino', 'mario', 'luigi'])
 const matchingResult = computed(() => {
   return names.value.filter( (name)=> name.includes(search.value) )
+})
+
+//watch, esegue un'azione al cambiamento di una proprietà reattiva
+watch(search, (newVal, oldVal) => {
+  console.log('nuovo valore: '+newVal, oldVal)
 })
 
 </script>
