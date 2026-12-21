@@ -9,36 +9,23 @@
     <!-- <button @click="redirect">Redirect</button>
     <button @click="back">Go back</button>
     <button @click="forward">Go forward</button> -->
-    <p>{{ tipoRef.name }} - {{ tipoRef.age }} anni</p>
-    <button @click="handleClickRef">aggiorna Ref</button>
-
-    <p>{{ tipoReactive.name }} - {{ tipoReactive.age }} anni</p>
-    <button @click="handleClickReactive">aggiorna Reactive</button>
+    <p>{{ welcome }}</p>
+    
     <router-view />
   </main>
 </template>
 
 
 <script setup>
-import {reactive, ref} from 'vue'   //importo libreria reference
+import { computed } from '@vue/reactivity';
+import {reactive, ref} from 'vue'
 
-  console.log('setup')
+const name = 'pippo'
 
-  //variabili reattive
-  let tipoRef = ref({name: 'Mario', age: 30})             //si può usare per ogni valore
-  let tipoReactive = reactive({name: 'Mario', age: 30})   //usare solo x array o object!
-
-  //accedo ai valori tramite .value
-  const handleClickRef = () => {
-    tipoRef.value.name = 'Super Mario Bros'
-    tipoRef.value.age = 31
-  }
-
-  //accedo ai valori direttamente con la chiave dell'oggetto
-  const handleClickReactive = () => {
-    tipoReactive.name = 'Luigi'
-    tipoReactive.age = 31
-  }
+// proprietà calcolata e reattiva
+const welcome = computed(()=>{
+  return 'Welcome '+name
+})
 </script>
 
 <!-- stile globale anche se #app è esterno -->
