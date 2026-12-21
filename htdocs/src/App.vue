@@ -14,6 +14,7 @@
     <ul>
       <li v-for="name in matchingResult" :key="name">{{ name }}</li>
     </ul>
+    <button @click="handleNewName">Aggiungi nome</button>
     <router-view />
   </main>
 </template>
@@ -21,7 +22,7 @@
 
 <script setup>
 import { computed } from '@vue/reactivity';
-import {reactive, ref, watch} from 'vue'
+import {reactive, ref, watch, watchEffect} from 'vue'
 
 const name = 'pippo'
 
@@ -34,10 +35,21 @@ const names = ref(['pippo', 'pluto', 'paperino', 'topolino', 'mario', 'luigi'])
 const matchingResult = computed(() => {
   return names.value.filter( (name)=> name.includes(search.value) )
 })
+const newName = ref('')
+const handleNewName = () => {
+  newName.value = 'Test' + Math.round(Math.random() * 100)
+  names.value.push( newName.value )
+}
 
-//watch, esegue un'azione al cambiamento di una proprietà reattiva
+//watch, esegue un'azione QUANDO CAMBIA di una proprietà reattiva
 watch(search, (newVal, oldVal) => {
   console.log('nuovo valore: '+newVal, oldVal)
+})
+
+//non specifico una proprietà, agisce su tutti i componenti reattivi all'INIZIO, posso non specificare il nome
+watchEffect( () => { 
+  console.log('watchEffect search: ', search.value) 
+  console.log('watchEffect newName: ', newName.value) 
 })
 
 </script>
