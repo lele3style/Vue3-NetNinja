@@ -15,25 +15,16 @@
   </main>
 </template>
 
-<script>
-export default {
-    setup() {
-        console.log('setup')
 
-        //variabili non reattive
-        let name = 'Mario'
-        let age = 30
-        const handleClick = () => {
-            console.log('clicked')
-        }
+<script setup>
+  console.log('setup')
 
-        return {
-            name,
-            age,
-            handleClick
-        }
-    }
-}
+  //variabili non reattive
+  let name = 'Mario'    
+  let age = 30
+  const handleClick = () => {
+    console.log('clicked')
+  }
 </script>
 
 <!-- stile globale anche se #app è esterno -->
