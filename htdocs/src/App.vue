@@ -9,33 +9,35 @@
     <!-- <button @click="redirect">Redirect</button>
     <button @click="back">Go back</button>
     <button @click="forward">Go forward</button> -->
-    <p ref="p">Sono {{ name }} e ho {{ age }} anni</p>  <!--associo elemento a ref -->
-    <button @click="handleClick">click me</button>
-    <button @click="age++">Aumenta età</button>
-    <input type="text" v-model="name">
+    <p>{{ tipoRef.name }} - {{ tipoRef.age }} anni</p>
+    <button @click="handleClickRef">aggiorna Ref</button>
+    
+    <p>{{ tipoReactive.name }} - {{ tipoReactive.age }} anni</p>
+    <button @click="handleClickReactive">aggiorna Reactive</button>
     <router-view />
   </main>
 </template>
 
 
 <script setup>
-import {ref} from 'vue'   //importo libreria reference
+import {reactive, ref} from 'vue'   //importo libreria reference
 
   console.log('setup')
 
   //variabili reattive
-  let name = ref('Mario')    
-  let age = ref(30)
-  const p = ref(null)     //creo un reference
+  let tipoRef = ref({name: 'Mario', age: 30})
+  let tipoReactive = reactive({name: 'Mario', age: 30})
 
-  const handleClick = () => {
-    console.log('clicked', p.value) //accedo all'oggetto reference con .value
-    p.value.classList.add('highlight')
-    p.value.contentText = 'Io invece sono '+ name.value + ' e ho ' + age.value + ' anni'
+  //accedo ai valori tramite .value
+  const handleClickRef = () => {
+    tipoRef.value.name = 'Super Mario Bros'
+    tipoRef.value.age = 31
+  }
 
-    //vengono aggiornate direttamente le refs perchè reattive (anche se prima di modificarle ho cambiato il valore di p)
-    name.value = 'luigi'
-    age.value += 3
+  //accedo ai valori direttamente con la chiave dell'oggetto
+  const handleClickReactive = () => {
+    tipoReactive.name = 'Luigi'
+    tipoReactive.age = 31
   }
 </script>
 
