@@ -6,26 +6,36 @@
     <router-link :to="{name: 'products'}">Products</router-link>
   </nav>
   <main>
-    <button @click="redirect">Redirect</button>
+    <!-- <button @click="redirect">Redirect</button>
     <button @click="back">Go back</button>
-    <button @click="forward">Go forward</button>
+    <button @click="forward">Go forward</button> -->
+    <p>Sono {{ name }} e ho {{ age }} anni</p>
+    <button @click="handleClick">click me</button>
     <router-view />
   </main>
 </template>
 
 <script>
-export default{
-  setup(){
-    console.log('setup')
-  },
-  created(){
-    console.log('created')
-  },
-  mounted(){
-    console.log('mounted')
-  }
+export default {
+    setup() {
+        console.log('setup')
+
+        //variabili non reattive
+        let name = 'Mario'
+        let age = 30
+        const handleClick = () => {
+            console.log('clicked')
+        }
+
+        return {
+            name,
+            age,
+            handleClick
+        }
+    }
 }
 </script>
+
 <!-- stile globale anche se #app è esterno -->
 <style>
 #app {
