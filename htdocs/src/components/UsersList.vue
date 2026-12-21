@@ -9,7 +9,21 @@
 </template>
 
 <script setup>
-    defineProps(['users'])
+    import { onMounted, watch } from 'vue';
+
+    const props = defineProps(['users'])
+
+    console.log(props.users, 'setup')           //array è vuoto
+
+    onMounted(()=>{
+        console.log(props.users, 'onMounted')   //array vuoto
+    })
+
+    watch(
+        () => props.users,
+        (newUsers) => { console.log(newUsers, 'watch') },    //array popolato
+        { immediate: true, deep: true }                      //facoltativi: controllo subito e anche in valori annidati (deep)
+    )
 </script>
 
 <style scoped>
