@@ -13,12 +13,7 @@ const getCarts = () =>{
                 // throw Error('no data available')    //simulo errore
                 const data = await response.json()
 
-                cart.value = data.map( item=>({
-                        id : item.id,
-                        userId : item.userId,
-                        products: item.products
-                        })
-                    )
+                cart.value = data
 
                 //limito i dati: restituisco solo elementi che mi servono
                 console.log( cart.value )

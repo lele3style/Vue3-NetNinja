@@ -4,8 +4,12 @@
         <p class="error" v-if="error">{{ error }}</p>
         <div v-if="cart.length">
             <div v-for="c in cart" :key="c.userId" class="cart">
-                User id {{ c.userId }}
-                <span class="prod" v-for="(prod, index) in c.products" :key="index">Prodotto{{ prod.productId }} - qnt.{{ prod.quantity }}</span>
+                <router-link :to="{ name:'cartdetail', params:{id: c.id} }">
+                    User id {{ c.userId }}
+                    <span class="prod" v-for="(prod, index) in c.products" :key="index">
+                        Prodotto{{ prod.productId }} - qnt.{{ prod.quantity }}
+                    </span>
+                </router-link>
             </div>
         </div>
         <p v-else>Loading...</p>
