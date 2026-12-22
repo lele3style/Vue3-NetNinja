@@ -18,7 +18,8 @@ const {cart, error, load} = getCart()
 
 import { watch } from 'vue'
 
-load(props.id)
+//load(props.id)
+watch(() => props.id, load, { immediate: true })
 </script>
 
 <style lang="scss" scoped>
