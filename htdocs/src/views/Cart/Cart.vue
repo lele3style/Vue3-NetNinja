@@ -13,7 +13,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 
 const cart = ref([])
 const error = ref(null)
@@ -23,15 +23,25 @@ const load = async () => {
         if(response.ok){
             // throw Error('no data available')    //simulo errore
             const data = await response.json()
-            cart.value = data
-            console.log(data)
+
+            cart.value = data.map( item=>({
+                    id : item.id,
+                    userId : item.userId,
+                    products: item.products
+                    })
+                )
+
+            //limito i dati: restituisco solo elementi che mi servono
+            console.log( cart.value )
         }
     }catch(e){
         error.value = e.message
         console.log(error.value)
     }
 }
-load()
+onMounted:{
+    load()
+}
 </script>
 
 <style scoped>
