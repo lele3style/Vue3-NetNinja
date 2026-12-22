@@ -1,15 +1,13 @@
 <template>
     <div>
         <h1>Elenco posts</h1>
-        <ul>
-            <li v-for="post in posts" :key="post.id">{{ post.id }} {{ post.title}}</li>
-        </ul>
+        <PostsList :posts="posts"/>
     </div>
 </template>
 
 <script setup>
-    import { onMounted } from 'vue';
     import getPosts from '../../composables/getPosts';
+    import PostsList from '../../components/PostsList.vue';
 
     const {posts} = getPosts()
 
