@@ -21,7 +21,7 @@ const routes = [
   { path: '/products/:id', name:'productsdetail', component: ProductsDetail, props: true},
   { path: '/users', name: 'users', component: Users},
   { path: '/cart', name: 'cart', component: Cart},
-  { path: '/cart:/:id', name: 'cartdetail', component: CartDetail},
+  { path: '/cart/:id', name: 'cartdetail', component: CartDetail, props: true},
   { path: '/posts', name: 'posts', component: Posts},
   { path: '/posts/:id', name: 'postsdetail', component: PostsDetail, props: true},
 
