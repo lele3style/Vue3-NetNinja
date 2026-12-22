@@ -6,6 +6,7 @@
     <router-link :to="{name: 'products'}">Products</router-link>
     <router-link :to="{name: 'users'}">Utenti</router-link>
     <router-link :to="{name: 'cart'}">Carrello</router-link>
+    <router-link :to="{name: 'posts'}">Posts</router-link>
   </nav>
   <main>
     <!-- <button @click="redirect">Redirect</button>
